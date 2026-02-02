@@ -1,0 +1,134 @@
+<!DOCTYPE html>  <html>  
+<head>  
+<meta charset="UTF-8">  
+<title>Welcome toStress Buster App </title>  <style>  
+body{  
+margin:0;  
+font-family:Arial;  
+background:url("WhatsApp Image 2025-12-13 at 7.37.40 PM.jpeg") no-repeat center/cover;  
+text-align:center;  
+color:black;  
+}  
+  
+.page{display:none;padding:30px;}  
+.active{display:block;}  
+  
+input,select,button{  
+padding:10px;  
+margin:8px;  
+border-radius:8px;  
+border:none;  
+width:80%;  
+}  
+  
+button{background:#00ffcc;}  
+  
+#emoji{  
+font-size:50px;  
+position:absolute;  
+left:50%;  
+top:80%;  
+display:none;  
+animation:fly 2s forwards;  
+}  
+  
+@keyframes fly{  
+from{top:80%;}  
+to{top:10%;}  
+}  
+</style>  </head>  <body>  <audio id="smilesound">  
+<source src="c:\Users\nandh\Downloads\mulumathy_bgm.mp3" type="audio/mpeg">  
+</audio>  <div id="emoji">😊</div>  <!-- STEP 1 -->  <div class="page active" id="p1">  
+<h1>Welcome to Stress Buster App</h1>  <!-- NEW BUTTON -->  <button onclick="openApp()">Open Stress Buster App</button>
+
+<button onclick="next(2)">Next</button>
+
+</div>  <!-- STEP 2 -->  <div class="page" id="p2">  
+<h2>Login</h2>  
+<input id="email" placeholder="Email / Phone"><br>  
+<input type="date" id="dob"><br>  
+<button onclick="loginCheck()">Login</button>  
+<p id="loginErr" style="color:red"></p>  
+</div>  <!-- STEP 3 -->  <div class="page" id="p3">  
+<input id="uname" placeholder="User Name"><br>  
+<input type="password" id="pass" placeholder="Create Password"><br>  
+<input type="password" id="cpass" placeholder="Confirm Password"><br>  
+<button onclick="validate()">Continue</button>  
+<p id="err" style="color:red"></p>  
+</div>  <!-- STEP 4 -->  <div class="page" id="p4">  
+<h2>Shall we start the prediction?</h2>  
+<button onclick="start()">YES</button>  
+</div>  <!-- STEP 5 -->  <div class="page" id="p5">  <h2 id="hello"></h2>
+<button
+onclick="predictstress()">submit</button>
+<p id="result"></p>
+    <p>1. Your the Person who Drink 8 glasses of water per day?</p>  
+<select id="q1"><option value="1">Agree</option><option value="2">Normal</option><option value="3">Disagree</option></select>  <p>2.You are the person doing Yoga / Walking 1 hour regularly?</p>  
+<select id="q2"><option value="1">Agree</option><option value="2">Sometimes</option><option value="3">Disagree</option></select>  <p>3.if any problem hits your mind and affects the happy mind?</p>  
+<select id="q3"><option value="3">Agree</option><option value="1">Disagree</option></select>  <p>4.Screen time on mobile/ tv/ laptop?</p>  
+<input id="q4" placeholder="hours">  <p>5.If you can manage your work on time?</p>  
+<select id="q5"><option value="1">Agree</option><option value="2">Sometimes</option><option value="3">Disagree</option></select>  <p>6.Are you stressed about small health issues?</p>  
+<select id="q6"><option value="3">Agree</option><option value="2">Sometimes</option><option value="1">Disagree</option></select>  <button onclick="alert('Be happy friends 😊')">Submit</button>
+
+</div>  <script>  
+  
+function openApp(){  
+window.location.href="https://YOUR_GITHUB_USERNAME.github.io/stress-buster-app/";  
+}  
+  
+function next(n){  
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));  
+document.getElementById('p'+n).classList.add('active');  
+}  
+  
+function loginCheck(){  
+  
+let val=document.getElementById("email").value;  
+let dob=document.getElementById("dob").value;  
+  
+let emailPattern=/^[^ ]+@[^ ]+\.[a-z]{2,3}$/;  
+let phonePattern=/^[6-9]\d{9}$/;  
+  
+if(val=="" || dob==""){  
+document.getElementById("loginErr").innerHTML="Fill all fields daa";  
+}  
+  
+else if(!(val.match(emailPattern) || val.match(phonePattern))){  
+document.getElementById("loginErr").innerHTML="Invalid Email / Phone Number";  
+}  
+  
+else{  
+next(3);  
+}  
+}  
+  
+function validate(){  
+  
+let p=document.getElementById("pass").value;  
+let c=document.getElementById("cpass").value;  
+  
+if(p!=c || p==""){  
+document.getElementById("err").innerHTML="Invalid Password";  
+}  
+else{  
+next(4);  
+}  
+}  
+  
+function start(){  
+  
+let name=document.getElementById("uname").value;  
+document.getElementById("hello").innerHTML="Hai "+name+" 💙🤗👋";  
+  
+let e=document.getElementById("emoji");  
+e.style.display="block";  
+document.getElementById("smilesound").play();  
+  
+setTimeout(()=>{  
+e.style.display="none";  
+next(5);  
+},2000);  
+}  
+  
+</script>  </body>  
+</html>
